@@ -3,6 +3,7 @@ from datetime import datetime, UTC
 from json import dumps
 from os import makedirs, path
 from polars import DataFrame
+from polta_md.df_to_md import df_to_md
 from typing import Optional
 
 from polta.enums import ExportFormat, PipeType, WriteLogic
@@ -82,6 +83,8 @@ class Exporter:
       self._to_csv(df, file_path)
     elif self.export_format.value == ExportFormat.JSON.value:
       self._to_json(df, file_path)
+    elif self.export_format.value == ExportFormat.MD.value:
+      self._to_md(df, file_path)
     else:
       raise NotImplementedError(f'Error: export format not implemented: {self.export_format.value}')
     self.exported_files.append(file_path)
@@ -105,3 +108,18 @@ class Exporter:
     """
     content: str = dumps(df.to_dicts(), default=json)
     open(file_path, 'w').write(content)
+
+  def _to_md(self, df: DataFrame, file_path: str) -> None:
+    """Exports the DataFrame to a markdown format
+
+    Args:
+      df (DataFrame): the DataFrame to export
+      file_path (str): the target path of the file
+    """
+    # Only transform raw columns
+    df: DataFrame = df.select(self.table.schema.raw_columns)
+    table: str = df_to_md(df)
+
+    # Export table to a markdown file
+    with open(file_path, 'w') as file:
+      file.write(table)

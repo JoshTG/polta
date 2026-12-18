@@ -4,8 +4,9 @@ from dataclasses import dataclass, field
 from datetime import datetime, UTC
 from deltalake import Schema
 from os import listdir, path
-from polars import DataFrame
+from polars import DataFrame, Schema as plSchema
 from polars.datatypes import DataType, List, String, Struct
+from polta_md.md_to_df import md_to_df
 from typing import Optional
 from uuid import uuid4
 
@@ -161,6 +162,8 @@ class Ingester:
       df: DataFrame = self._run_json_load(df)
     elif self.raw_file_type.value == RawFileType.EXCEL.value:
       df: DataFrame = self._run_excel_load(df)
+    elif self.raw_file_type.value == RawFileType.MD.value:
+      df: DataFrame = self._run_md_load(df)
     else:
       raise NotImplementedError(self.raw_file_type)
 
@@ -280,3 +283,29 @@ class Ingester:
       )
       .join(df, '_file_path', 'inner')
     )
+
+  def _run_md_load(self, df: DataFrame) -> DataFrame:
+    """Executes a markdown load against applicable files
+
+    Args:
+      df (DataFrame): the data with metadata to load
+
+    Returns:
+      df (DataFrame): the resulting DataFrame
+    """
+    out_df: Optional[DataFrame] = None
+    for file_path in [r['_file_path'] for r in df.select('_file_path').to_dicts()]:
+      with open(file_path, 'r') as file:
+        md_df: DataFrame = (
+          md_to_df(
+            table=file.read(), 
+            schema=plSchema(self.table.schema.raw_polars)
+          )
+          .with_columns([pl.lit(file_path).alias('_file_path')])
+        )
+        if out_df is None:
+          out_df: DataFrame = md_df
+        else:
+          out_df: DataFrame = pl.concat([out_df, md_df])
+    out_df: DataFrame = out_df.join(df, '_file_path', 'inner')
+    return out_df
