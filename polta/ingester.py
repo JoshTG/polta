@@ -321,7 +321,7 @@ class Ingester:
 
   def _build_ingestion_zone_if_not_exists(self) -> None:
     """Builds an empty directory for ingesting files"""
-    if path.isdir(self.ingestion_zone_path) and \
+    if not path.isfile(self.ingestion_zone_path) and \
      not path.exists(self.ingestion_zone_path):
       makedirs(self.ingestion_zone_path, exist_ok=True)
       print(f'Ingestion zone created: {self.ingestion_zone_path}')
