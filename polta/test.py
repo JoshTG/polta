@@ -1,6 +1,7 @@
 from dataclasses import dataclass, field
-from polars import DataFrame
 from typing import Any
+
+from polars import DataFrame
 
 from polta.check import Check
 from polta.enums import CheckAction
@@ -22,7 +23,7 @@ class Test:
   check: Check
   column: str
   check_action: CheckAction
-  kwargs: dict[str, Any] = field(default_factory=lambda: {})
+  kwargs: dict[str, Any] = field(default_factory=dict)
 
   result_column: str = field(init=False)
 

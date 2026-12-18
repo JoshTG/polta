@@ -1,22 +1,18 @@
-import polars as pl
-
 from dataclasses import dataclass, field
-from datetime import datetime, UTC
-from deltalake import DeltaTable, Schema, TableFeatures
+from datetime import UTC, datetime
 from os import makedirs, path
-from polars import DataFrame
 from shutil import rmtree
-from typing import Optional
 from uuid import uuid4
 
-from polta.test import Test
+import polars as pl
+from deltalake import DeltaTable, Schema, TableFeatures
+from polars import DataFrame
+
 from polta.enums import CheckAction, TableQuality
-from polta.exceptions import (
-  PoltaDataFormatNotRecognized,
-  TableQualityNotRecognized
-)
+from polta.exceptions import PoltaDataFormatNotRecognized, TableQualityNotRecognized
 from polta.metastore import Metastore
 from polta.table_schema import TableSchema
+from polta.test import Test
 from polta.types import RawPoltaData
 
 
@@ -52,25 +48,21 @@ class Table:
   domain: str
   name: str
   quality: TableQuality = field(default_factory=lambda: TableQuality.STANDARD)
-  raw_schema: Optional[Schema] = field(default_factory=lambda: None)
+  raw_schema: Schema | None = field(default_factory=lambda: None)
   metastore: Metastore = field(default_factory=lambda: Metastore())
-  primary_keys: list[str] = field(default_factory=lambda: [])
-  partition_keys: list[str] = field(default_factory=lambda: [])
-  tests: list[Test] = field(default_factory=lambda: [])
+  primary_keys: list[str] = field(default_factory=list)
+  partition_keys: list[str] = field(default_factory=list)
+  tests: list[Test] = field(default_factory=list)
 
   id: str = field(init=False)
   schema: TableSchema = field(init=False)
   table_path: str = field(init=False)
   ingestion_zone_path: str = field(init=False)
   quarantine_path: str = field(init=False)
-  merge_predicate: Optional[str] = field(init=False)
+  merge_predicate: str | None = field(init=False)
 
   def __post_init__(self) -> None:
-    self.id: str = '.'.join([
-      self.domain,
-      self.quality.value,
-      self.name
-    ])
+    self.id: str = f'{self.domain}.{self.quality.value}.{self.name}'
     self.schema: TableSchema = TableSchema(self.raw_schema, self.quality)
     self.table_path: str = path.join(
       self.metastore.tables_directory,
@@ -91,23 +83,27 @@ class Table:
     )
 
     if self.primary_keys:
-      self.merge_predicate: Optional[str] = Table.build_merge_predicate(self.primary_keys)
+      self.merge_predicate: str | None = Table.build_merge_predicate(self.primary_keys)
     else:
-      self.merge_predicate: Optional[str] = None
+      self.merge_predicate: str | None = None
     if self.quality.value == TableQuality.RAW.value:
       self._build_ingestion_zone_if_not_exists()
     self.create_if_not_exists(self.table_path, self.schema.deltalake, self.partition_keys)
 
   @staticmethod
   def create_if_not_exists(table_path: str, schema: Schema,
-                           partition_keys: list[str] = []) -> None:
+                           partition_keys: list[str] | None = None) -> None:
     """Creates a Delta Table if it does not exist
 
     Args:
         table_path (str): the path of the Delta Table
         schema (Schema): the table schema, in case the Delta Table needs to be created
-        partition_keys (list[str]): any partition keys
+        partition_keys (optional) (list[str]): any partition keys
     """
+    # Default list value as []
+    partition_keys = partition_keys or []
+
+    # Param validation
     if not isinstance(table_path, str):
       raise TypeError('Error: table_path must be of type <str>')
     if not isinstance(schema, Schema):
@@ -230,8 +226,8 @@ class Table:
     self.create_if_not_exists(self.table_path, self.schema.deltalake, self.partition_keys)
     return DeltaTable(self.table_path)
 
-  def get(self, filter_conditions: dict = {}, partition_by: list[str] = [], order_by: list[str] = [],
-          order_by_descending: bool = True, select: list[str] = [], sort_by: list[str] = [], limit: int = 0,
+  def get(self, filter_conditions: dict | None = None, partition_by: list[str] | None = None, order_by: list[str] | None = None,
+          order_by_descending: bool = True, select: list[str] | None = None, sort_by: list[str] | None = None, limit: int = 0,
           unique: bool = False) -> DataFrame:
     """Retrieves a record, or records, by a specific condition, expecting only one record to return
       
@@ -248,6 +244,16 @@ class Table:
     Returns:
       df (DataFrame): the resulting DataFrame
     """
+    # Default list value as []
+    sort_by = sort_by or []
+    select = select or []
+    partition_by = partition_by or []
+    order_by = order_by or []
+
+    # Default dict value as {}
+    filter_conditions = filter_conditions or {}
+
+    # Param validation
     if not isinstance(filter_conditions, dict):
       raise TypeError('Error: filter_conditions must be of type <dict>')
     if not isinstance(partition_by, list):

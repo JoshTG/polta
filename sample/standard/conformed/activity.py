@@ -1,5 +1,5 @@
 from deltalake import Field, Schema
-from polars import col, DataFrame
+from polars import DataFrame, col
 from polars.datatypes import DataType, List, Struct
 
 from polta.enums import TableQuality, WriteLogic
@@ -9,7 +9,6 @@ from polta.table import Table
 from polta.transformer import Transformer
 from polta.udfs import string_to_struct
 from sample.metastore import metastore
-
 
 table: Table = Table(
   domain='standard',

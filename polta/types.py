@@ -1,10 +1,10 @@
 from datetime import datetime
+from typing import Literal, TypedDict
+
 from polars import DataFrame
-from typing import Literal, TypeAlias, TypedDict, Union
 
-
-ExcelSpreadsheetEngine: TypeAlias = Literal['calamine', 'openpyxl', 'xlsx2csv']
-RawPoltaData: TypeAlias = Union[DataFrame, dict, list[dict]]
+type ExcelSpreadsheetEngine = Literal['calamine', 'openpyxl', 'xlsx2csv']
+type RawPoltaData = DataFrame | dict | list[dict]
 
 class RawMetadata(TypedDict):
   """TypedDict to contain raw metadata for an ingest pipe"""

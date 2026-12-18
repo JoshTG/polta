@@ -1,4 +1,5 @@
-from json import load as json_load, loads
+from json import load as json_load
+from json import loads
 from typing import Any
 
 

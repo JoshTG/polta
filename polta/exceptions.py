@@ -46,5 +46,5 @@ class TableQualityNotRecognized(Exception):
 class WriteLogicNotRecognized(Exception):
   """Raise when the write logic is not recognized by system"""
   def __init__(self, write_logic: Any) -> None:
-    self.message: str = f'Unrecognized write logic {str(write_logic)}'
+    self.message: str = f'Unrecognized write logic {write_logic!s}'
     super().__init__(self.message)

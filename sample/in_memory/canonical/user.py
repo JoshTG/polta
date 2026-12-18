@@ -5,12 +5,9 @@ from polta.enums import TableQuality
 from polta.pipe import Pipe
 from polta.table import Table
 from polta.transformer import Transformer
-from sample.in_memory.conformed.activity import \
-  table as tab_con_activity
-from sample.in_memory.conformed.name import \
-  table as tab_con_name
+from sample.in_memory.conformed.activity import table as tab_con_activity
+from sample.in_memory.conformed.name import table as tab_con_name
 from sample.metastore import metastore
-
 
 table: Table = Table(
   domain='in_memory',

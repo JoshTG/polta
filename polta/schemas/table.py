@@ -1,6 +1,5 @@
 from deltalake import Field, Schema
 
-
 raw_metadata: Schema = Schema([
   Field('_raw_id', 'string'),
   Field('_ingested_ts', 'timestamp'),

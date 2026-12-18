@@ -1,17 +1,13 @@
 from deltalake import Field, Schema
 from polars import DataFrame
 
-from polta.checks import (
-  check_not_null_or_empty,
-  check_value_in
-)
-from polta.test import Test
+from polta.checks import check_not_null_or_empty, check_value_in
 from polta.enums import CheckAction, TableQuality, WriteLogic
 from polta.pipe import Pipe
 from polta.table import Table
+from polta.test import Test
 from polta.transformer import Transformer
 from sample.metastore import metastore
-
 
 table: Table = Table(
   domain='standard',
@@ -41,12 +37,9 @@ def load_dfs() -> dict[str, DataFrame]:
   Returns:
     dfs (dict[str, DataFrame]): the resulting data as 'name' and 'activity'
   """
-  from sample.standard.conformed.activity import \
-    table as tab_con_activity
-  from sample.standard.conformed.name import \
-    table as tab_con_name
-  from sample.standard.conformed.salary import \
-    table as tab_con_salary
+  from sample.standard.conformed.activity import table as tab_con_activity
+  from sample.standard.conformed.name import table as tab_con_name
+  from sample.standard.conformed.salary import table as tab_con_salary
 
   name_df: DataFrame = (tab_con_name
     .get()

@@ -1,11 +1,11 @@
-import polars as pl
-
 from dataclasses import dataclass, field
-from datetime import datetime, UTC
-from deltalake import DeltaTable, Schema, TableFeatures
+from datetime import UTC, datetime
 from os import getcwd, listdir, makedirs, path
-from polars import DataFrame
 from typing import Any
+
+import polars as pl
+from deltalake import DeltaTable, Schema, TableFeatures
+from polars import DataFrame
 
 from polta.enums import TableQuality
 from polta.exceptions import DomainDoesNotExist
@@ -82,14 +82,18 @@ class Metastore:
 
   @staticmethod
   def create_table_if_not_exists(table_path: str, schema: Schema,
-                                 partition_by: list[str] = []) -> None:
+                                 partition_by: list[str] | None = None) -> None:
     """Creates a Delta Table if it does not exist
 
     Args:
         table_path (str): the path of the Delta Table
         schema (Schema): the table schema, in case the Delta Table needs to be created
-        partition_by (list[str]): if applicable, the list of keys by which to partition
+        partition_by (optional) (list[str]): if applicable, the list of keys by which to partition
     """
+    # Default list value as []
+    partition_by = partition_by or []
+
+    # Param validation
     if not isinstance(table_path, str):
       raise TypeError('Error: table_path must be of type <str>')
     if not isinstance(schema, Schema):

@@ -1,6 +1,5 @@
 from deltalake import Field, Schema
 
-
 file_history: Schema = Schema([
   Field('table_id', 'string'),
   Field('_file_path', 'string'),

@@ -1,4 +1,6 @@
-from datetime import datetime, UTC
+from datetime import UTC, datetime
+from typing import ClassVar
+
 from deltalake import Field, Schema
 from polars import DataFrame
 
@@ -6,14 +8,13 @@ from polta.enums import DirectoryType, RawFileType, TableQuality
 from polta.ingester import Ingester
 from polta.table import Table
 from sample.metastore import metastore
-from sample.standard.raw.activity import \
-  table as tab_raw_activity
+from sample.standard.raw.activity import table as tab_raw_activity
 
 
 class TestingData:
   """Contains test data for the ingester"""
   expected_row_count: int = 2
-  expected_columns: list[str] = [
+  expected_columns: ClassVar[list[str]] = [
     '_raw_id',
     '_ingested_ts',
     '_file_path',
@@ -21,7 +22,7 @@ class TestingData:
     '_file_mod_ts',
     'payload'
   ]
-  dfs: dict[str, DataFrame] = {
+  dfs: ClassVar[dict[str, DataFrame]] = {
     'standard.raw.activity': DataFrame([
       {
         '_raw_id': '1',

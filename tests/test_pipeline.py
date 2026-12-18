@@ -1,19 +1,14 @@
 from os import path, remove
-from polars import DataFrame
 from unittest import TestCase
 
-from sample.in_memory.pipelines.user import \
-  pipeline as ppl_in_memory_user
-from sample.standard.canonical.user import \
-  table as tab_can_user
-from sample.standard.conformed.activity import \
-  table as tab_con_activity
-from sample.standard.conformed.name import \
-  table as tab_con_name
-from sample.standard.pipelines.user import \
-  pipeline as ppl_standard_user
-from sample.standard.raw.activity import \
-  table as tab_raw_activity
+from polars import DataFrame
+
+from sample.in_memory.pipelines.user import pipeline as ppl_in_memory_user
+from sample.standard.canonical.user import table as tab_can_user
+from sample.standard.conformed.activity import table as tab_con_activity
+from sample.standard.conformed.name import table as tab_con_name
+from sample.standard.pipelines.user import pipeline as ppl_standard_user
+from sample.standard.raw.activity import table as tab_raw_activity
 
 
 class TestPipeline(TestCase):

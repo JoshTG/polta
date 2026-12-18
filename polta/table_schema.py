@@ -1,4 +1,5 @@
 from dataclasses import dataclass, field
+
 from deltalake import Field, Schema
 from polars.datatypes import DataType
 
@@ -56,5 +57,5 @@ class TableSchema:
 
     # Store the columns
     self.raw_columns: list[str] = list(self.raw_polars.keys())
-    self.metadata_columns: list[str] = list([f.name for f in self.metadata_fields])
+    self.metadata_columns: list[str] = [f.name for f in self.metadata_fields]
     self.columns: list[str] = list(self.polars.keys())

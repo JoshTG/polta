@@ -1,13 +1,10 @@
 from dataclasses import dataclass, field
-from datetime import datetime, UTC
+from datetime import UTC, datetime
+
 from polars import DataFrame
-from typing import Optional, Union
 
 from polta.enums import WriteLogic
-from polta.exceptions import (
-  EmptyPipe,
-  WriteLogicNotRecognized
-)
+from polta.exceptions import EmptyPipe, WriteLogicNotRecognized
 from polta.exporter import Exporter
 from polta.ingester import Ingester
 from polta.table import Table
@@ -26,22 +23,18 @@ class Pipe:
     table (Table): the destination Table
     write_logic (Optional[WriteLogic]): how the data should be placed in target table
   """
-  logic: Union[Exporter, Ingester, Transformer]
+  logic: Exporter | Ingester | Transformer
 
   id: str = field(init=False)
   table: Table = field(init=False)
-  write_logic: Optional[WriteLogic] = field(init=False)
+  write_logic: WriteLogic | None = field(init=False)
 
   def __post_init__(self) -> None:
-    self.id: str = '.'.join([
-      'pp',
-      self.logic.pipe_type.value,
-      self.logic.table.id
-    ])
+    self.id: str = f'pp.{self.logic.pipe_type.value}.{self.logic.table.id}'
     self.table: Table = self.logic.table
     self.write_logic = self.logic.write_logic
 
-  def execute(self, dfs: dict[str, DataFrame] = {}, in_memory: bool = False,
+  def execute(self, dfs: dict[str, DataFrame] | None = None, in_memory: bool = False,
               strict: bool = False) -> tuple[DataFrame, DataFrame, DataFrame]:
     """Executes the pipe
 
@@ -54,6 +47,9 @@ class Pipe:
       passed, failed, quarantined (tuple[DataFrame, DataFrame, DataFrame]): the resulting DataFrames
     """
     print(f'Executing pipe {self.id}')
+
+    # Default dict value as {}
+    dfs = dfs or {}
     
     # Record when the execution began
     execution_start: datetime = datetime.now(UTC)

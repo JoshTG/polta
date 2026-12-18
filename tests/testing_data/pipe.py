@@ -1,24 +1,21 @@
-from datetime import datetime, UTC
+from datetime import UTC, datetime
+from typing import Any, ClassVar
+
 from deltalake import Field, Schema
 from polars import DataFrame
-from typing import Any
 
-from polta.checks import (
-  check_not_null_or_empty,
-  check_positive_int,
-  check_value_in
-)
-from polta.test import Test
+from polta.checks import check_not_null_or_empty, check_positive_int, check_value_in
 from polta.enums import (
   CheckAction,
   DirectoryType,
   RawFileType,
   TableQuality,
-  WriteLogic
+  WriteLogic,
 )
 from polta.ingester import Ingester
 from polta.pipe import Pipe
 from polta.table import Table
+from polta.test import Test
 from polta.transformer import Transformer
 from sample.metastore import metastore
 
@@ -139,12 +136,12 @@ class TestingData:
     write_logic=WriteLogic.APPEND
   )
   apply_test_pipe: Pipe = Pipe(apply_test_transformer)
-  apply_test_passed_ids: list[int] = [2]
-  apply_test_failed_records: list[dict[str, Any]] = [
+  apply_test_passed_ids: ClassVar[list[int]] = [2]
+  apply_test_failed_records: ClassVar[list[dict[str, Any]]] = [
     {'id': -1, 'failed_test': 'positive_int'},
     {'id': 3, 'failed_test': 'not_null_or_empty'},
     {'id': 5, 'failed_test': 'not_null_or_empty'}
   ]
-  apply_test_quarantined_records: list[dict[str, Any]] = [
+  apply_test_quarantined_records: ClassVar[list[dict[str, Any]]] = [
     {'id': 4, 'failed_test': 'value_in'}
   ]

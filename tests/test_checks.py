@@ -1,5 +1,6 @@
-from polars import col, DataFrame
 from unittest import TestCase
+
+from polars import DataFrame, col
 
 from tests.testing_data.checks import TestingData
 

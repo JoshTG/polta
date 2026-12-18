@@ -1,5 +1,7 @@
-from deltalake import Field, Schema
 from os import getcwd, path
+from typing import ClassVar
+
+from deltalake import Field, Schema
 
 from polta.enums import TableQuality
 from polta.table import Table
@@ -9,19 +11,19 @@ from sample.metastore import metastore_init
 class TestingData:
   """Contains test data for the metastore"""
   metastore_name: str = 'test_metastore'
-  domains: list[str] = ['in_memory', 'standard']
-  qualities: list[TableQuality] = [
+  domains: ClassVar[list[str]] = ['in_memory', 'standard']
+  qualities: ClassVar[list[TableQuality]] = [
     TableQuality.CANONICAL,
     TableQuality.CONFORMED,
     TableQuality.RAW,
     TableQuality.STANDARD
   ]
-  domain_existence_checks: list[tuple[str, bool]] = [
+  domain_existence_checks: ClassVar[list[tuple[str, bool]]] = [
     ('standard', True),
     ('in_memory', True),
     ('plankton', False)
   ]
-  quality_existence_checks: list[tuple[str, TableQuality, bool]] = [
+  quality_existence_checks: ClassVar[list[tuple[str, TableQuality, bool]]] = [
     ('standard', TableQuality.CANONICAL, True),
     ('standard', TableQuality.CONFORMED, True),
     ('standard', TableQuality.RAW, True),

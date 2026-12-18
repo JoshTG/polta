@@ -1,16 +1,13 @@
-from datetime import datetime, UTC
-from deltalake import Field, Schema
+from datetime import UTC, datetime
 from os import getcwd, path
-from typing import Any
+from typing import Any, ClassVar
 
-from polta.checks import (
-  check_not_null_or_empty,
-  check_positive_int,
-  check_value_in
-)
-from polta.test import Test
+from deltalake import Field, Schema
+
+from polta.checks import check_not_null_or_empty, check_positive_int, check_value_in
 from polta.enums import CheckAction, TableQuality
 from polta.table import Table
+from polta.test import Test
 from sample.metastore import metastore
 
 
@@ -68,7 +65,7 @@ class TestingData:
 
   expected_merge_predicate: str = 's.id = t.id AND s.name = t.name'
 
-  input_dataset_1: list[dict[str, Any]] = [
+  input_dataset_1: ClassVar[list[dict[str, Any]]] = [
     {
       '_raw_id': 'abc',
       '_conformed_id': 'def',
@@ -100,14 +97,14 @@ class TestingData:
       'active_ind': False
     }
   ]
-  output_dataset_1_ids: list[dict[str, int]] = [
+  output_dataset_1_ids: ClassVar[list[dict[str, int]]] = [
     {'id': 1},
     {'id': 2},
     {'id': 3}
   ]
-  output_dataset_1_len: int = 3
+  output_dataset_1_len: ClassVar[int] = 3
 
-  input_dataset_2: list[dict[str, Any]] = [
+  input_dataset_2: ClassVar[list[dict[str, Any]]] = [
     {
       '_raw_id': 'bcd',
       '_conformed_id': 'efg',
@@ -129,13 +126,13 @@ class TestingData:
       'active_ind': True
     }
   ]
-  output_dataset_2_ids: list[dict[str, int]] = [
+  output_dataset_2_ids: ClassVar[list[dict[str, int]]] = [
     {'id': 3},
     {'id': 4}
   ] 
-  output_dataset_2_len: int = 2
+  output_dataset_2_len: ClassVar[int] = 2
 
-  quarantine_dataset: list[dict[str, Any]] = [
+  quarantine_dataset: ClassVar[list[dict[str, Any]]] = [
     {
       '_raw_id': 'abc',
       '_conformed_id': 'def',
@@ -149,15 +146,15 @@ class TestingData:
     }
   ]
 
-  upsert_1_active_test: tuple[int, bool] = [3, False]
-  upsert_2_active_test: tuple[int, bool] = [3, True]
-  upsert_ids: list[dict[str, int]] = [
+  upsert_1_active_test: ClassVar[tuple[int, bool]] = [3, False]
+  upsert_2_active_test: ClassVar[tuple[int, bool]] = [3, True]
+  upsert_ids: ClassVar[list[dict[str, int]]] = [
     {'id': 1},
     {'id': 2},
     {'id': 3},
     {'id': 4}
   ]
-  upsert_len: int = 4
+  upsert_len: ClassVar[int] = 4
 
   apply_test_table: Table = Table(
     domain='standard',
@@ -177,7 +174,7 @@ class TestingData:
       Test(check_value_in, 'active_ind', CheckAction.QUARANTINE, {'values': [False]})
     ]
   )
-  apply_test_dataset: list[dict[str, Any]] = [
+  apply_test_dataset: ClassVar[list[dict[str, Any]]] = [
     {
       '_raw_id': 'abc',
       '_conformed_id': 'def',
@@ -234,6 +231,6 @@ class TestingData:
       'category': None
     }
   ]
-  passed_ids: list[int] = [2]
-  failed_ids: list[int] = [-1, 3, 5]
-  quarantine_ids: list[int] = [4]
+  passed_ids: ClassVar[list[int]] = [2]
+  failed_ids: ClassVar[list[int]] = [-1, 3, 5]
+  quarantine_ids: ClassVar[list[int]] = [4]

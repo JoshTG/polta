@@ -1,14 +1,14 @@
-import polars as pl
-
 from dataclasses import dataclass, field
-from datetime import datetime, UTC
-from deltalake import Schema
+from datetime import UTC, datetime
 from os import listdir, path
-from polars import DataFrame, Schema as plSchema
+from uuid import uuid4
+
+import polars as pl
+from deltalake import Schema
+from polars import DataFrame
+from polars import Schema as plSchema
 from polars.datatypes import DataType, List, String, Struct
 from polta_md.md_to_df import md_to_df
-from typing import Optional
-from uuid import uuid4
 
 from polta.enums import DirectoryType, PipeType, RawFileType, WriteLogic
 from polta.exceptions import DirectoryTypeNotRecognized
@@ -78,7 +78,7 @@ class Ingester:
     """
     return dfs[self.table.id]
 
-  def export(self, df: DataFrame) -> Optional[str]:
+  def export(self, df: DataFrame) -> str | None:
     """Exports the DataFrame in a desired format
 
     This method is unused for ingesters
@@ -230,7 +230,7 @@ class Ingester:
       .explode('payload')
       .with_columns([
         pl.col('payload').struct.field(f).alias(f)
-        for f in self.table.schema.raw_polars.keys()
+        for f in self.table.schema.raw_polars
       ])
       .drop('payload')
     )
@@ -245,7 +245,7 @@ class Ingester:
     Returns:
       df (DataFrame): the resulting DataFrame
     """
-    out_df: Optional[DataFrame] = None
+    out_df: DataFrame | None = None
     for file_path in [r['_file_path'] for r in df.select('_file_path').to_dicts()]:
       csv_df: DataFrame = (pl
         .read_csv(
@@ -293,7 +293,7 @@ class Ingester:
     Returns:
       df (DataFrame): the resulting DataFrame
     """
-    out_df: Optional[DataFrame] = None
+    out_df: DataFrame | None = None
     for file_path in [r['_file_path'] for r in df.select('_file_path').to_dicts()]:
       with open(file_path, 'r') as file:
         md_df: DataFrame = (

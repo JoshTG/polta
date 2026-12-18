@@ -2,7 +2,6 @@ import polars as pl
 
 from polta.check import Check
 
-
 check_not_null_or_empty: Check = Check(
   name='not_null_or_empty',
   description='Checks whether column values are not null or empty',

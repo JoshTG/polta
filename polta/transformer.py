@@ -1,7 +1,7 @@
 from dataclasses import dataclass, field
-from polars import DataFrame, SQLContext
 from types import FunctionType
-from typing import Optional, Union
+
+from polars import DataFrame, SQLContext
 
 from polta.enums import PipeType, WriteLogic
 from polta.exceptions import IncompatibleTransformLogic
@@ -25,7 +25,7 @@ class Transformer:
   """
   table: Table
   load_logic: FunctionType
-  transform_logic: Union[FunctionType, str]
+  transform_logic: FunctionType | str
   write_logic: WriteLogic = field(default_factory=lambda: WriteLogic.APPEND)
 
   pipe_type: PipeType = field(init=False)
@@ -60,7 +60,7 @@ class Transformer:
     else:
       raise IncompatibleTransformLogic(self.transform_logic)
   
-  def export(self, df: DataFrame) -> Optional[str]:
+  def export(self, df: DataFrame) -> str | None:
     """Exports the DataFrame in a desired format
 
     This method is unused for transformers

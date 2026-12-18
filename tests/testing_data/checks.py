@@ -1,12 +1,8 @@
 from polars import DataFrame
 
-from polta.checks import (
-  check_not_null_or_empty,
-  check_positive_int,
-  check_value_in
-)
-from polta.test import Test
+from polta.checks import check_not_null_or_empty, check_positive_int, check_value_in
 from polta.enums import CheckAction
+from polta.test import Test
 
 
 class TestingData:

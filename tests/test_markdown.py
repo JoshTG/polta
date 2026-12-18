@@ -1,15 +1,14 @@
 from os import path, remove
-from polars import DataFrame
 from shutil import rmtree
 from unittest import TestCase
+
+from polars import DataFrame
 
 from polta.exporter import Exporter
 from polta.ingester import Ingester
 from polta.pipe import Pipe
-from sample.standard.export.book import \
-  pipe as pip_exp_book
-from sample.standard.raw.book import \
-  pipe as pip_raw_book
+from sample.standard.export.book import pipe as pip_exp_book
+from sample.standard.raw.book import pipe as pip_raw_book
 
 
 class TestMarkdown(TestCase):
