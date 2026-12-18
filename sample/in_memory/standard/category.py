@@ -1,12 +1,12 @@
+from typing import Any
+
 from deltalake import Field, Schema
 from polars import DataFrame
-from typing import Any
 
 from polta.pipe import Pipe
 from polta.table import Table, TableQuality
 from polta.transformer import Transformer
 from sample.metastore import metastore
-
 
 table: Table = Table(
   domain='in_memory',

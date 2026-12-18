@@ -1,5 +1,5 @@
 from json import loads
-from typing import Optional, Union
+from typing import ClassVar
 
 from deltalake import Field, Schema
 from deltalake.schema import ArrayType
@@ -28,7 +28,7 @@ from polta.schemas.table import (
 
 class Maps:
   """Contains various mapper fields and methods for Polta operations"""
-  DELTALAKE_TO_POLARS_FIELD: dict[str, plDataType] = {
+  DELTALAKE_TO_POLARS_FIELD: ClassVar[dict[str, plDataType]] = {
     'boolean': Boolean,
     'date': Date,
     'double': Float64,
@@ -38,7 +38,7 @@ class Maps:
     'string': String,
     'timestamp': Datetime(time_zone='UTC')
   }
-  POLARS_TO_DELTALAKE_FIELD: dict[plDataType, str] = {
+  POLARS_TO_DELTALAKE_FIELD: ClassVar[dict[plDataType, str]] = {
     Boolean: 'boolean',
     Date: 'date',
     Float64: 'double',
@@ -48,13 +48,13 @@ class Maps:
     String: 'string',
     Datetime(time_zone='UTC'): 'timestamp'
   }
-  QUALITY_TO_METADATA_COLUMNS: dict[str, list[Field]] = {
+  QUALITY_TO_METADATA_COLUMNS: ClassVar[dict[str, list[Field]]] = {
     TableQuality.RAW.value: raw_metadata.fields,
     TableQuality.CONFORMED.value: conformed_metadata.fields,
     TableQuality.CANONICAL.value: canonical_metadata.fields,
     TableQuality.STANDARD.value: standard_metadata.fields
   }
-  QUALITY_TO_FAILURE_COLUMN: dict[str, str] = {
+  QUALITY_TO_FAILURE_COLUMN: ClassVar[dict[str, str]] = {
     TableQuality.RAW.value: '_raw_id',
     TableQuality.CONFORMED.value: '_conformed_id',
     TableQuality.CANONICAL.value: '_canonicalized_id',
@@ -62,7 +62,7 @@ class Maps:
   }
 
   @staticmethod
-  def deltalake_field_to_polars_field(delta_field: Union[dict, str]) -> plDataType:
+  def deltalake_field_to_polars_field(delta_field: dict | str) -> plDataType:
     """Maps an individual Delta field to a Polars data type
     
     Args:
@@ -77,7 +77,7 @@ class Maps:
       wrap_in_list: bool = True
     if not isinstance(delta_field, str):
       raise TypeError('Error: delta_field must be of type <str> or <dict>')
-    dt: Union[plDataType, str] = Maps.DELTALAKE_TO_POLARS_FIELD.get(delta_field, '')
+    dt: plDataType | str = Maps.DELTALAKE_TO_POLARS_FIELD.get(delta_field, '')
     if isinstance(dt, str):
       raise DataTypeNotRecognized(dt)
     return List(dt) if wrap_in_list else dt
@@ -114,10 +114,10 @@ class Maps:
     """
     try:
       if isinstance(data_type, List):
-        dt: Optional[str] = Maps.POLARS_TO_DELTALAKE_FIELD[data_type.inner]
+        dt: str | None = Maps.POLARS_TO_DELTALAKE_FIELD[data_type.inner]
         return Field(column, ArrayType(dt))
       else:
-        dt: Optional[str] = Maps.POLARS_TO_DELTALAKE_FIELD[data_type]
+        dt: str | None = Maps.POLARS_TO_DELTALAKE_FIELD[data_type]
         return Field(column, dt)
     except KeyError:
       raise DataTypeNotRecognized(data_type)

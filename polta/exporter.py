@@ -2,7 +2,6 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from json import dumps
 from os import makedirs, path
-from typing import Optional
 
 from polars import DataFrame
 from polta_md.df_to_md import df_to_md
@@ -33,7 +32,7 @@ class Exporter:
   export_directory: str = field(default_factory=lambda: '')
 
   pipe_type: PipeType = field(init=False)
-  write_logic: Optional[WriteLogic] = field(init=False)
+  write_logic: WriteLogic | None = field(init=False)
   exported_files: list[str] = field(init=False)
 
   def __post_init__(self) -> None:
@@ -68,7 +67,7 @@ class Exporter:
     """
     return dfs[self.table.id]
 
-  def export(self, df: DataFrame) -> Optional[str]:
+  def export(self, df: DataFrame) -> str | None:
     """Exports the DataFrame to file storage
 
     Args:
@@ -108,7 +107,8 @@ class Exporter:
       file_path (str): the target path of the file
     """
     content: str = dumps(df.to_dicts(), default=json)
-    open(file_path, 'w').write(content)
+    with open(file_path, 'w') as file:
+      file.write(content)
 
   def _to_md(self, df: DataFrame, file_path: str) -> None:
     """Exports the DataFrame to a markdown format

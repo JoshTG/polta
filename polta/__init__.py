@@ -13,9 +13,6 @@ from .transformer import Transformer
 
 __all__ = [
   'Check',
-  'checks',
-  'enums',
-  'exceptions',
   'Exporter',
   'Ingester',
   'Maps',
@@ -26,6 +23,9 @@ __all__ = [
   'TableSchema',
   'Test',
   'Transformer',
+  'checks',
+  'enums',
+  'exceptions',
   'types',
   'udfs'
 ]

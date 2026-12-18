@@ -23,11 +23,11 @@ class Pipeline:
     canonical_pipes (list[Pipe]): the canonical pipes in the pipeline
     export_pipes (list[Pipe]): the export pipes in the pipeline
   """
-  raw_pipes: list[Pipe] = field(default_factory=lambda: [])
-  conformed_pipes: list[Pipe] = field(default_factory=lambda: [])
-  standard_pipes: list[Pipe] = field(default_factory=lambda: [])
-  canonical_pipes: list[Pipe] = field(default_factory=lambda: [])
-  export_pipes: list[Pipe] = field(default_factory=lambda: [])
+  raw_pipes: list[Pipe] = field(default_factory=list)
+  conformed_pipes: list[Pipe] = field(default_factory=list)
+  standard_pipes: list[Pipe] = field(default_factory=list)
+  canonical_pipes: list[Pipe] = field(default_factory=list)
+  export_pipes: list[Pipe] = field(default_factory=list)
 
   def execute(self, in_memory: bool = False, skip_exports: bool = False) -> None:
     """Executes all available pipes in order of layer
