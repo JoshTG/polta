@@ -134,6 +134,7 @@ It currently supports ingesting these formats:
 2. Excel
 3. CSV
 4. String payload
+5. MD
 
 An instance can get passed into a `Pipe` to ingest data into a `Table`.
 
@@ -182,6 +183,7 @@ The `Exporter` reads a `Table` and exports it in a desired format usually into a
 It currently supports exporting these formats:
 1. JSON
 2. CSV
+3. MD
 
 ## Pipeline
 
@@ -192,7 +194,7 @@ It takes in a list of raw, conformed, standard, canonical, and export `Pipes` an
 There are two kinds of pipelines you can build:
 
 1. `Standard`: each step in the pipeline saves to `Table` objects in the metastore. During execution, pipes typically retrieve the current state of each of those `Table` objects and saves the output in the target `Table`. This allows a full end-to-end-pipeline that preserves all pipe outputs into the metastore for future usage.
-2. `In Memory`: each step in the pipeline preserves the `DataFrames` across layers and loads them into each subsequent pipe. This allows a full end-to-end pipeline that can export the results without reling on preserving the intermediate data in the metastore. 
+2. `In Memory`: each step in the pipeline preserves the `DataFrames` across layers and loads them into each subsequent pipe. This allows a full end-to-end pipeline that can export the results without relying on preserving the intermediate data in the metastore. 
 
 If you need to store each run over time, you should use a `Standard` pipeline. However, if you simply want to load a dataset, transform it, and export it into a format, just wanting to preserve that export, then you should use an `In Memory` pipeline. The `sample` directory contains pipelines for both kinds.
 
