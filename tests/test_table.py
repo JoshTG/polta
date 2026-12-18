@@ -47,6 +47,18 @@ class TestTable(TestCase):
     # Assert table initialization created the merge predicate as expected
     assert self.td.table.merge_predicate == self.td.expected_merge_predicate
 
+  def test_custom_ingestion_zone_path(self) -> None:
+    # Build table with custom ingestion zone path
+    table: Table = Table(
+      domain=self.td.table.domain,
+      name=self.td.table.name,
+      quality=self.td.table.quality,
+      raw_schema=self.td.table.raw_schema,
+      ingestion_zone_path=self.td.test_path,
+      metastore=self.td.table.metastore
+    )
+    assert table.ingestion_zone_path == self.td.test_path
+
   def test_truncate(self) -> None:
     # Assert some data exists in the table
     self.td.table.append(self.df_1)
