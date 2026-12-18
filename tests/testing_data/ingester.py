@@ -1,4 +1,5 @@
 from datetime import UTC, datetime
+from os import getcwd, path
 from typing import ClassVar
 
 from deltalake import Field, Schema
@@ -71,4 +72,11 @@ class TestingData:
     table=table,
     directory_type=DirectoryType.SHALLOW,
     raw_file_type=DirectoryType.SHALLOW
+  )
+  custom_ingestion_zone_path: str = path.join(
+    getcwd(),
+    'sample',
+    'test_metastore_init',
+    'volumes',
+    'tmp'
   )

@@ -1,4 +1,5 @@
 from os import getcwd, path
+from pathlib import Path
 from shutil import rmtree
 from unittest import TestCase
 
@@ -91,3 +92,27 @@ class TestIngester(TestCase):
     # Post-assertion cleanup
     self.ing.table.truncate()
     self.ing.table.clear_quarantine()
+
+  def test_ingestion_zone_directory(self) -> None:
+    # Build custom ingester
+    ingester: Ingester = Ingester(
+      table=self.ing.table,
+      directory_type=self.ing.directory_type,
+      raw_file_type=self.ing.raw_file_type,
+      ingestion_zone_path=self.td.custom_ingestion_zone_path
+    )
+    # Remove ingestion zone path first
+    rmtree(ingester.ingestion_zone_path, True)
+    assert not path.exists(ingester.ingestion_zone_path)
+
+    # Assert a raw table enforces ingestion volume creation
+    ingester._build_ingestion_zone_if_not_exists()
+    assert path.exists(ingester.ingestion_zone_path)
+
+    # Post-assertion cleanup
+    rmtree(ingester.ingestion_zone_path, True)
+
+    # Turn ingestion zone into a file and ensure it works
+    fp: str = str(Path(__file__))
+    ingester.ingestion_zone_path = fp
+    assert ingester._get_file_paths() == [fp]
