@@ -1,4 +1,5 @@
 from dataclasses import dataclass, field
+
 from deltalake import Field, Schema
 from polars.datatypes import DataType
 

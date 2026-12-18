@@ -1,7 +1,7 @@
 from datetime import datetime
-from polars import DataFrame
 from typing import Literal, TypeAlias, TypedDict, Union
 
+from polars import DataFrame
 
 ExcelSpreadsheetEngine: TypeAlias = Literal['calamine', 'openpyxl', 'xlsx2csv']
 RawPoltaData: TypeAlias = Union[DataFrame, dict, list[dict]]

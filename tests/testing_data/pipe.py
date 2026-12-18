@@ -1,24 +1,21 @@
-from datetime import datetime, UTC
-from deltalake import Field, Schema
-from polars import DataFrame
+from datetime import UTC, datetime
 from typing import Any
 
-from polta.checks import (
-  check_not_null_or_empty,
-  check_positive_int,
-  check_value_in
-)
-from polta.test import Test
+from deltalake import Field, Schema
+from polars import DataFrame
+
+from polta.checks import check_not_null_or_empty, check_positive_int, check_value_in
 from polta.enums import (
   CheckAction,
   DirectoryType,
   RawFileType,
   TableQuality,
-  WriteLogic
+  WriteLogic,
 )
 from polta.ingester import Ingester
 from polta.pipe import Pipe
 from polta.table import Table
+from polta.test import Test
 from polta.transformer import Transformer
 from sample.metastore import metastore
 

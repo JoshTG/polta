@@ -2,7 +2,6 @@ import polars as pl
 
 from polta.check import Check
 
-
 check_positive_int: Check = Check(
   name='positive_int',
   description='Checks whether column values are positive integers',

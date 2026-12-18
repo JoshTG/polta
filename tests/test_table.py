@@ -1,9 +1,10 @@
-from deltalake import DeltaTable, Field, Schema
 from os import path
-from polars import DataFrame, read_delta
 from shutil import rmtree
 from typing import Any
 from unittest import TestCase
+
+from deltalake import DeltaTable, Field, Schema
+from polars import DataFrame, read_delta
 
 from polta.exceptions import PoltaDataFormatNotRecognized
 from polta.table import Table

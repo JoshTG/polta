@@ -1,5 +1,6 @@
-from deltalake import Field, Schema
 from os import getcwd, path
+
+from deltalake import Field, Schema
 
 from polta.enums import TableQuality
 from polta.table import Table

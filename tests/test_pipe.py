@@ -1,21 +1,18 @@
 from os import path, remove
-from polars import DataFrame
 from unittest import TestCase
+
+from polars import DataFrame
 
 from polta.enums import RawFileType, TableQuality
 from polta.exceptions import (
-  EmptyPipe, 
+  EmptyPipe,
   TableQualityNotRecognized,
-  WriteLogicNotRecognized
+  WriteLogicNotRecognized,
 )
-from sample.standard.raw.activity import \
-  pipe as pip_raw_activity
-from sample.standard.canonical.user import \
-  table as tab_can_user
-from sample.standard.conformed.activity import \
-  pipe as pip_con_activity
-from sample.standard.export.user import \
-  pipe as pip_exp_user
+from sample.standard.canonical.user import table as tab_can_user
+from sample.standard.conformed.activity import pipe as pip_con_activity
+from sample.standard.export.user import pipe as pip_exp_user
+from sample.standard.raw.activity import pipe as pip_raw_activity
 from tests.testing_data.pipe import TestingData
 
 

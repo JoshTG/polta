@@ -1,8 +1,9 @@
-from deltalake import DeltaTable, Schema
 from os import path
-from polars import DataFrame
 from shutil import rmtree
 from unittest import TestCase
+
+from deltalake import DeltaTable, Schema
+from polars import DataFrame
 
 from polta.enums import TableQuality
 from polta.exceptions import DomainDoesNotExist

@@ -1,7 +1,8 @@
 from dataclasses import dataclass, field
-from polars import DataFrame, SQLContext
 from types import FunctionType
 from typing import Optional, Union
+
+from polars import DataFrame, SQLContext
 
 from polta.enums import PipeType, WriteLogic
 from polta.exceptions import IncompatibleTransformLogic

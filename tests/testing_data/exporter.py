@@ -1,7 +1,6 @@
+from polta.enums import DirectoryType
 from polta.exporter import Exporter
 from polta.pipe import Pipe
-
-from polta.enums import DirectoryType
 from sample.standard.conformed.profit import ingester
 from sample.standard.export.profit import exporter
 

@@ -1,11 +1,11 @@
-import polars as pl
-
 from dataclasses import dataclass, field
-from datetime import datetime, UTC
-from deltalake import DeltaTable, Schema, TableFeatures
+from datetime import UTC, datetime
 from os import getcwd, listdir, makedirs, path
-from polars import DataFrame
 from typing import Any
+
+import polars as pl
+from deltalake import DeltaTable, Schema, TableFeatures
+from polars import DataFrame
 
 from polta.enums import TableQuality
 from polta.exceptions import DomainDoesNotExist

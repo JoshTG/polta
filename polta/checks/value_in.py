@@ -2,7 +2,6 @@ import polars as pl
 
 from polta.check import Check
 
-
 check_value_in: Check = Check(
   name='value_in',
   description='Checks whether a column value is in a list',

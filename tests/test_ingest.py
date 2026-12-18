@@ -1,16 +1,14 @@
-from polars import DataFrame
 from unittest import TestCase
+
+from polars import DataFrame
 
 from polta.enums import DirectoryType, RawFileType
 from polta.ingester import Ingester
-from sample.in_memory.conformed.name import \
-  pipe as pip_con_name
-from sample.standard.conformed.height import \
-  ingester as ing_con_height
-from sample.standard.raw.activity import \
-  ingester as ing_raw_activity
-from sample.standard.conformed.name import \
-  ingester as ing_con_name
+from sample.in_memory.conformed.name import pipe as pip_con_name
+from sample.standard.conformed.height import ingester as ing_con_height
+from sample.standard.conformed.name import ingester as ing_con_name
+from sample.standard.raw.activity import ingester as ing_raw_activity
+
 
 class TestIngest(TestCase):
   """Tests the Ingester class"""

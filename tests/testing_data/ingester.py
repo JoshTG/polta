@@ -1,4 +1,5 @@
-from datetime import datetime, UTC
+from datetime import UTC, datetime
+
 from deltalake import Field, Schema
 from polars import DataFrame
 
@@ -6,8 +7,7 @@ from polta.enums import DirectoryType, RawFileType, TableQuality
 from polta.ingester import Ingester
 from polta.table import Table
 from sample.metastore import metastore
-from sample.standard.raw.activity import \
-  table as tab_raw_activity
+from sample.standard.raw.activity import table as tab_raw_activity
 
 
 class TestingData:

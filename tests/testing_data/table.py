@@ -1,16 +1,13 @@
-from datetime import datetime, UTC
-from deltalake import Field, Schema
+from datetime import UTC, datetime
 from os import getcwd, path
 from typing import Any
 
-from polta.checks import (
-  check_not_null_or_empty,
-  check_positive_int,
-  check_value_in
-)
-from polta.test import Test
+from deltalake import Field, Schema
+
+from polta.checks import check_not_null_or_empty, check_positive_int, check_value_in
 from polta.enums import CheckAction, TableQuality
 from polta.table import Table
+from polta.test import Test
 from sample.metastore import metastore
 
 

@@ -1,22 +1,19 @@
-import polars as pl
-
 from dataclasses import dataclass, field
-from datetime import datetime, UTC
-from deltalake import DeltaTable, Schema, TableFeatures
+from datetime import UTC, datetime
 from os import makedirs, path
-from polars import DataFrame
 from shutil import rmtree
 from typing import Optional
 from uuid import uuid4
 
-from polta.test import Test
+import polars as pl
+from deltalake import DeltaTable, Schema, TableFeatures
+from polars import DataFrame
+
 from polta.enums import CheckAction, TableQuality
-from polta.exceptions import (
-  PoltaDataFormatNotRecognized,
-  TableQualityNotRecognized
-)
+from polta.exceptions import PoltaDataFormatNotRecognized, TableQualityNotRecognized
 from polta.metastore import Metastore
 from polta.table_schema import TableSchema
+from polta.test import Test
 from polta.types import RawPoltaData
 
 

@@ -1,4 +1,5 @@
 from dataclasses import dataclass, field
+
 from polars import DataFrame
 
 from polta.pipe import Pipe

@@ -1,7 +1,8 @@
-from deltalake import Field
 from json import loads
-from polars.datatypes import DataType
 from unittest import TestCase
+
+from deltalake import Field
+from polars.datatypes import DataType
 
 from polta.exceptions import DataTypeNotRecognized
 from polta.maps import Maps

@@ -1,9 +1,10 @@
+from json import loads
+from typing import Optional, Union
+
 from deltalake import Field, Schema
 from deltalake.schema import ArrayType
-from json import loads
 from polars.datatypes import (
   Boolean,
-  DataType as plDataType,
   Date,
   Datetime,
   Float32,
@@ -11,17 +12,17 @@ from polars.datatypes import (
   Int32,
   Int64,
   List,
-  String
+  String,
 )
-from typing import Optional, Union
+from polars.datatypes import DataType as plDataType
 
 from polta.enums import TableQuality
 from polta.exceptions import DataTypeNotRecognized
 from polta.schemas.table import (
-  raw_metadata,
-  conformed_metadata,
   canonical_metadata,
-  standard_metadata
+  conformed_metadata,
+  raw_metadata,
+  standard_metadata,
 )
 
 

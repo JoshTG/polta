@@ -1,10 +1,10 @@
-from polars import DataFrame
 from unittest import TestCase
+
+from polars import DataFrame
 
 from polta.exceptions import IncompatibleTransformLogic
 from polta.transformer import Transformer
-from sample.standard.conformed.activity import \
-  transformer as tra_con_activity
+from sample.standard.conformed.activity import transformer as tra_con_activity
 from sample.standard.raw.activity import table as tab_raw_activity
 from tests.testing_data.transformer import TestingData
 

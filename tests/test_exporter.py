@@ -1,6 +1,7 @@
 from os import path, remove
-from polars import DataFrame
 from unittest import TestCase
+
+from polars import DataFrame
 
 from tests.testing_data.exporter import TestingData
 

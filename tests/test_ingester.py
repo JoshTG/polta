@@ -1,13 +1,13 @@
 from os import getcwd, path
-from polars import DataFrame, lit
 from shutil import rmtree
 from unittest import TestCase
+
+from polars import DataFrame, lit
 
 from polta.exceptions import DirectoryTypeNotRecognized
 from polta.ingester import Ingester
 from polta.pipe import Pipe
-from sample.standard.raw.activity import \
-  ingester as ing_raw_activity
+from sample.standard.raw.activity import ingester as ing_raw_activity
 from tests.testing_data.ingester import TestingData
 
 

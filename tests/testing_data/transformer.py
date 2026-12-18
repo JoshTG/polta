@@ -1,5 +1,6 @@
-from polars import DataFrame
 from typing import Any
+
+from polars import DataFrame
 
 
 class TestingData:

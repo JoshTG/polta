@@ -1,13 +1,6 @@
 from deltalake import Field, Schema
 from deltalake.schema import ArrayType
-from polars.datatypes import (
-  Boolean,
-  DataType,
-  Datetime,
-  Int32,
-  List,
-  String
-)
+from polars.datatypes import Boolean, DataType, Datetime, Int32, List, String
 
 from polta.enums import TableQuality
 

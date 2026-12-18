@@ -1,6 +1,7 @@
 from dataclasses import dataclass, field
-from polars import DataFrame
 from typing import Any
+
+from polars import DataFrame
 
 from polta.check import Check
 from polta.enums import CheckAction

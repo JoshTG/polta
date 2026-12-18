@@ -1,13 +1,11 @@
 from dataclasses import dataclass, field
-from datetime import datetime, UTC
-from polars import DataFrame
+from datetime import UTC, datetime
 from typing import Optional, Union
 
+from polars import DataFrame
+
 from polta.enums import WriteLogic
-from polta.exceptions import (
-  EmptyPipe,
-  WriteLogicNotRecognized
-)
+from polta.exceptions import EmptyPipe, WriteLogicNotRecognized
 from polta.exporter import Exporter
 from polta.ingester import Ingester
 from polta.table import Table
