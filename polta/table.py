@@ -80,7 +80,7 @@ class Table:
     if self.primary_keys:
       self.merge_predicate: str | None = Table.build_merge_predicate(self.primary_keys)
     else:
-      self.merge_predicate: Optional[str] = None
+      self.merge_predicate: str | None = None
     self.create_if_not_exists(self.table_path, self.schema.deltalake, self.partition_keys)
 
   @staticmethod
