@@ -116,6 +116,10 @@ class Exporter:
       df (DataFrame): the DataFrame to export
       file_path (str): the target path of the file
     """
+    # Only transform raw columns
+    df: DataFrame = df.select(self.table.schema.raw_columns)
+    table: str = df_to_md(df)
+
+    # Export table to a markdown file
     with open(file_path, 'w') as file:
-      table: str = df_to_md(df)
       file.write(table)
