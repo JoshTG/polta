@@ -15,6 +15,7 @@ class ExportFormat(Enum):
   """Format of export files"""
   CSV = 'csv'
   JSON = 'json'
+  MD = 'md'
 
 class PipeType(Enum):
   """Type of Polta Pipe logic"""
@@ -27,6 +28,7 @@ class RawFileType(Enum):
   CSV = 'csv'
   EXCEL = 'xlsx'
   JSON = 'json'
+  MD = 'md'
 
 class TableQuality(Enum):
   """The quality of the Delta Table"""
