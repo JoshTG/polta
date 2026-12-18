@@ -1,6 +1,6 @@
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
-from os import makedirs, path
+from os import path
 from shutil import rmtree
 from uuid import uuid4
 
@@ -70,11 +70,6 @@ class Table:
       self.quality.value,
       self.name
     )
-    self.ingestion_zone_path: str = self.ingestion_zone_path or path.join(
-      self.metastore.ingestion_directory,
-      self.domain,
-      self.name
-    )
     self.quarantine_path: str = path.join(
       self.metastore.quarantine_directory,
       self.domain,
@@ -85,9 +80,7 @@ class Table:
     if self.primary_keys:
       self.merge_predicate: str | None = Table.build_merge_predicate(self.primary_keys)
     else:
-      self.merge_predicate: str | None = None
-    if self.quality.value == TableQuality.RAW.value:
-      self._build_ingestion_zone_if_not_exists()
+      self.merge_predicate: Optional[str] = None
     self.create_if_not_exists(self.table_path, self.schema.deltalake, self.partition_keys)
 
   @staticmethod
@@ -447,12 +440,6 @@ class Table:
       )
     else:
       df.write_delta(self.quarantine_path, mode='append')
-
-  def _build_ingestion_zone_if_not_exists(self) -> None:
-    """Builds an empty directory for ingesting files"""
-    if not path.exists(self.ingestion_zone_path):
-      makedirs(self.ingestion_zone_path, exist_ok=True)
-      print(f'Ingestion zone created: {self.ingestion_zone_path}')
 
   def _preprocess(self, data: RawPoltaData) -> DataFrame:
     """Preprocesses the data before writing to delta

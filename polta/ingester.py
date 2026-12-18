@@ -1,6 +1,6 @@
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
-from os import listdir, path
+from os import makedirs, listdir, path
 from uuid import uuid4
 
 import polars as pl
@@ -30,6 +30,7 @@ class Ingester:
   
   Optional Args:
     write_logic (WriteLogic): how to save the data (default APPEND)
+    ingestion_zone_path (str): the path to the ingestion zone
   
   Initialized Fields:
     pipe_type (PipeType): what kind of pipe this is (i.e., INGESTER)
@@ -40,6 +41,7 @@ class Ingester:
   directory_type: DirectoryType
   raw_file_type: RawFileType
   write_logic: WriteLogic = field(default_factory=lambda: WriteLogic.APPEND)
+  ingestion_zone_path: str = field(default_factory=lambda: '')
 
   pipe_type: PipeType = field(init=False)
   simple_payload: bool = field(init=False)
@@ -47,6 +49,11 @@ class Ingester:
   excel_engine: ExcelSpreadsheetEngine = field(default_factory=lambda: 'openpyxl')
 
   def __post_init__(self) -> None:
+    self.ingestion_zone_path: str = self.ingestion_zone_path or path.join(
+      self.table.metastore.ingestion_directory,
+      self.table.domain,
+      self.table.name
+    )
     self.pipe_type: PipeType = PipeType.INGESTER
     self.simple_payload: bool = self.table.schema.raw_deltalake.fields == payload.fields
     self.payload_schema: dict[str, DataType] = Maps.deltalake_schema_to_polars_schema(
@@ -94,17 +101,19 @@ class Ingester:
     Returns:
       file_paths (list[str]): the resulting applicable file paths
     """
-    if self.directory_type.value == DirectoryType.SHALLOW.value:
+    if path.isfile(self.ingestion_zone_path):
+      return [self.ingestion_zone_path]
+    elif self.directory_type.value == DirectoryType.SHALLOW.value:
       return [
-        path.join(self.table.ingestion_zone_path, f)
-        for f in listdir(self.table.ingestion_zone_path)
+        path.join(self.ingestion_zone_path, f)
+        for f in listdir(self.ingestion_zone_path)
       ]
     elif self.directory_type.value == DirectoryType.DATED.value:
       file_paths: list[str] = []
-      for date_str in listdir(self.table.ingestion_zone_path):
+      for date_str in listdir(self.ingestion_zone_path):
         file_paths.extend([
-          path.join(self.table.ingestion_zone_path, date_str, f)
-          for f in listdir(path.join(self.table.ingestion_zone_path, date_str))
+          path.join(self.ingestion_zone_path, date_str, f)
+          for f in listdir(path.join(self.ingestion_zone_path, date_str))
         ])
       return file_paths
     else:
@@ -309,3 +318,10 @@ class Ingester:
           out_df: DataFrame = pl.concat([out_df, md_df])
     out_df: DataFrame = out_df.join(df, '_file_path', 'inner')
     return out_df
+
+  def _build_ingestion_zone_if_not_exists(self) -> None:
+    """Builds an empty directory for ingesting files"""
+    if path.isdir(self.ingestion_zone_path) and \
+     not path.exists(self.ingestion_zone_path):
+      makedirs(self.ingestion_zone_path, exist_ok=True)
+      print(f'Ingestion zone created: {self.ingestion_zone_path}')

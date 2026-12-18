@@ -91,3 +91,11 @@ class TestIngester(TestCase):
     # Post-assertion cleanup
     self.ing.table.truncate()
     self.ing.table.clear_quarantine()
+
+  def test_ingestion_zone_directory(self) -> None:
+    # Remove ingestion zone path first
+    rmtree(self.ing.ingestion_zone_path)
+
+    # Assert a raw table enforces ingestion volume creation
+    self.ing._build_ingestion_zone_if_not_exists()
+    assert path.exists(self.ing.ingestion_zone_path)

@@ -165,14 +165,6 @@ class TestTable(TestCase):
     assert isinstance(df, DataFrame)
     assert df.is_empty()
 
-  def test_ingestion_zone_directory(self) -> None:
-    # Remove ingestion zone path first
-    rmtree(self.td.raw_table.ingestion_zone_path)
-
-    # Assert a raw table enforces ingestion volume creation
-    self.td.raw_table._build_ingestion_zone_if_not_exists()
-    assert path.exists(self.td.raw_table.ingestion_zone_path)
-
   def test_apply_tests(self) -> None:
     # Apply tests against an input dataset
     passed, failed, quarantined = self.td.apply_test_table.apply_tests(self.apply_test_df)
@@ -285,11 +277,6 @@ class TestTable(TestCase):
     df: DataFrame = read_delta(self.td.table.quarantine_path)
     assert isinstance(df, DataFrame)
     assert df.shape[0] == 0
-
-  def test_build_ingestion_zone(self) -> None:
-    # Run ingestion zone method
-    self.td.table._build_ingestion_zone_if_not_exists()
-    assert path.exists(self.td.table.ingestion_zone_path)
 
   def test_standard_table(self) -> None:
     # Retrieve the standard table as a DataFrame
